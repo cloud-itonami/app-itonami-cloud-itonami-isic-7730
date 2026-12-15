@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7730
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.machineryequipmentrentaloperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7730")
+  (:iri-base "https://itonami.cloud/ns/machinery-equipment-rental-operations#")
+
+  (class :machinery-equipment-rental-operations/RentalAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:machinery-equipment-rental-operations/DomainGovernedArtifact])
+    (:primary-key :machinery-equipment-rental-operations/entityId)
+    (:required [:machinery-equipment-rental-operations/entityId :machinery-equipment-rental-operations/assetTag :machinery-equipment-rental-operations/categoryCode :machinery-equipment-rental-operations/registrationStatus :machinery-equipment-rental-operations/dailyRate :machinery-equipment-rental-operations/lastInspectionDate :machinery-equipment-rental-operations/isSafetyCleared])
+    (:invariant "Every RentalAsset must have a registrationStatus of 'registered' or 'verified' before it can appear in any RentalProposal.")
+    (:meaning "Authoritative registry of all equipment units available for rental within the fleet."))
+
+  (class :machinery-equipment-rental-operations/RentalProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:machinery-equipment-rental-operations/DomainGovernedArtifact])
+    (:primary-key :machinery-equipment-rental-operations/entityId)
+    (:required [:machinery-equipment-rental-operations/entityId :machinery-equipment-rental-operations/proposalType :machinery-equipment-rental-operations/targetAssetId :machinery-equipment-rental-operations/submittedAt :machinery-equipment-rental-operations/effectValue :machinery-equipment-rental-operations/governorDecision :machinery-equipment-rental-operations/isApproved])
+    (:invariant "A proposal is rejected if the target asset is not registered, the effectValue is not 'propose', or the action attempts to finalize a safety")
+    (:meaning "Enforces the three HARD governor checks on every incoming proposal before any decision is rendered."))
+
+  (class :machinery-equipment-rental-operations/SafetyClearanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:machinery-equipment-rental-operations/DomainGovernedArtifact])
+    (:primary-key :machinery-equipment-rental-operations/entityId)
+    (:required [:machinery-equipment-rental-operations/entityId :machinery-equipment-rental-operations/assetId :machinery-equipment-rental-operations/inspectionFindings :machinery-equipment-rental-operations/clearanceStatus :machinery-equipment-rental-operations/authorityDecision :machinery-equipment-rental-operations/clearedAt :machinery-equipment-rental-operations/requiresReinspection])
+    (:invariant "No action originating from the coordination actor may directly set clearanceStatus to 'cleared' on a SafetyClearanceRecord without an indepe")
+    (:meaning "Defines the permanent scope exclusion preventing the coordination actor from overriding or finalizing safety clearance decisions."))
+
+  (class :machinery-equipment-rental-operations/FleetRestockOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:machinery-equipment-rental-operations/DomainGovernedArtifact])
+    (:primary-key :machinery-equipment-rental-operations/entityId)
+    (:required [:machinery-equipment-rental-operations/entityId :machinery-equipment-rental-operations/requestedAssetCategory :machinery-equipment-rental-operations/quantityRequested :machinery-equipment-rental-operations/orderDate :machinery-equipment-rental-operations/fulfillmentStatus :machinery-equipment-rental-operations/estimatedArrival])
+    (:invariant "Each GovernorDecisionLog entry must contain a non-empty auditTrailHash, and no existing log entry may be modified after creation.")
+    (:meaning "Ensures every governor decision is immutably recorded with a verifiable audit trail hash."))
+
+  (class :machinery-equipment-rental-operations/GovernorDecisionLog
+    (:extends [:kotoba/Resource])
+    (:implements [:machinery-equipment-rental-operations/DomainGovernedArtifact])
+    (:primary-key :machinery-equipment-rental-operations/entityId)
+    (:required [:machinery-equipment-rental-operations/entityId :machinery-equipment-rental-operations/proposalId :machinery-equipment-rental-operations/decisionOutcome :machinery-equipment-rental-operations/rationale :machinery-equipment-rental-operations/decidedAt :machinery-equipment-rental-operations/hardCheckPassed :machinery-equipment-rental-operations/auditTrailHash])
+    (:invariant "A RolloutPhase with phaseNumber N can only be activated when phaseNumber N-1 has isActive set to true and its completionCriteria have been m")
+    (:meaning "Manages the staged activation of system capabilities from Phase 0 through Phase 3."))
+
+  (class :machinery-equipment-rental-operations/RolloutPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:machinery-equipment-rental-operations/DomainGovernedArtifact])
+    (:primary-key :machinery-equipment-rental-operations/entityId)
+    (:required [:machinery-equipment-rental-operations/entityId :machinery-equipment-rental-operations/phaseNumber :machinery-equipment-rental-operations/phaseName :machinery-equipment-rental-operations/isActive :machinery-equipment-rental-operations/activatedAt :machinery-equipment-rental-operations/completionCriteria])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the staged rollout of the equipment rental coordination system, tracking maturity and activation status."))
+
+  (relation :machinery-equipment-rental-operations/assetHasProposal
+    (:from :machinery-equipment-rental-operations/RentalAsset)
+    (:to :machinery-equipment-rental-operations/RentalProposal)
+    (:foreign-key :machinery-equipment-rental-operations/entityId))
+
+  (relation :machinery-equipment-rental-operations/proposalHasDecisionLog
+    (:from :machinery-equipment-rental-operations/RentalProposal)
+    (:to :machinery-equipment-rental-operations/GovernorDecisionLog)
+    (:foreign-key :machinery-equipment-rental-operations/entityId))
+
+  (relation :machinery-equipment-rental-operations/assetHasSafetyRecord
+    (:from :machinery-equipment-rental-operations/RentalAsset)
+    (:to :machinery-equipment-rental-operations/SafetyClearanceRecord)
+    (:foreign-key :machinery-equipment-rental-operations/entityId))
+
+  (relation :machinery-equipment-rental-operations/proposalTriggersRestock
+    (:from :machinery-equipment-rental-operations/RentalProposal)
+    (:to :machinery-equipment-rental-operations/FleetRestockOrder)
+    (:foreign-key :machinery-equipment-rental-operations/entityId))
+
+  (relation :machinery-equipment-rental-operations/phaseContainsProposal
+    (:from :machinery-equipment-rental-operations/RolloutPhase)
+    (:to :machinery-equipment-rental-operations/RentalProposal)
+    (:foreign-key :machinery-equipment-rental-operations/entityId))
+
+  (action :machinery-equipment-rental-operations/log-rental-record
+    (:target :machinery-equipment-rental-operations/RentalProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a proposal to log a new rental transaction against a registered rental asset."))
+
+  (action :machinery-equipment-rental-operations/schedule-maintenance-inspection
+    (:target :machinery-equipment-rental-operations/RentalProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a proposal to schedule a maintenance inspection for a rental asset."))
+
+  (action :machinery-equipment-rental-operations/coordinate-fleet-restock
+    (:target :machinery-equipment-rental-operations/RentalProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a proposal to coordinate restocking of equipment within the rental fleet."))
+
+  (action :machinery-equipment-rental-operations/flag-equipment-safety-concern
+    (:target :machinery-equipment-rental-operations/RentalProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a proposal to flag a safety concern related to a rental asset."))
+
+  (action :machinery-equipment-rental-operations/record-governor-decision
+    (:target :machinery-equipment-rental-operations/GovernorDecisionLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the governor's decision outcome on a submitted rental proposal."))
+
+  (action :machinery-equipment-rental-operations/activate-rollout-phase
+    (:target :machinery-equipment-rental-operations/RolloutPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate the next phase in the staged rollout of the coordination system."))
+
+)
