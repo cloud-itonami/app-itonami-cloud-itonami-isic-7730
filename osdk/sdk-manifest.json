@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-773-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7730",
+  "ontologySha256": "58c000d9909496c54052d2ec47d9be7a09aa21e8eb82da7cd30fb0f2bcf24085",
+  "ontologyMetadataSha256": "1793cb8d79ae775e69064f0929ce4f61925b3251001a5cdda2044c698eed11a4",
+  "sdkTreeSha256": "b50248ff4e1df795f6de950746ae902220e64e2ea0230e33a6572bc0dad99590",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "55b06e5352f3514a3303a6cc8c11de9fe7f44b27fcb713e64760b8097ad70a04"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b54aad8aeaabaf11f831b14717e366c9e012638bedcda1d77e1e6e132084094d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1d255e301f3febc93d53ecd99bfb30ff65f3d6499fa69c457c018a8e4e197a2d"
+    },
+    {
+      "path": "sdk/ontology/actions/activateRolloutPhase.ts",
+      "sha256": "89c578a389ecbd9b6b0d8c4048eea597aef5b2b5547f94bc929606446335191c"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateFleetRestock.ts",
+      "sha256": "53787bdab2c6acd77074cd0b817fb20c8586750f078f231d19c4f4c13ed2b967"
+    },
+    {
+      "path": "sdk/ontology/actions/flagEquipmentSafetyConcern.ts",
+      "sha256": "72f5a0b0f4a11e7437c06970b1498472350161936bdb1341a2c6295f63c9bc8d"
+    },
+    {
+      "path": "sdk/ontology/actions/logRentalRecord.ts",
+      "sha256": "07b5dafb389b071fa9d46bda24a6ba3f9c9e523c2ca0d72aa6e38521af3fff21"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "b37649a1cd0d5c64dd1f7d1e37cd82cba767b663e88d9b96f8237caf9847a682"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleMaintenanceInspection.ts",
+      "sha256": "eb9a3864472e3cbdb1252b646b5178400b30eebcba7c12a05770f918892e988e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d408471dfb1bf2ba4e6088fe5c9a8e3b8ce53880bfc6a81c70c1012bf3386e23"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "00d525c80c7b6de35cc7102f7f4d8d3012d736052dd006fafbf5833671729dcc"
+    },
+    {
+      "path": "sdk/ontology/objects/FleetRestockOrder.ts",
+      "sha256": "9aac682343bb5c6c2b6dbc35b5585c456d7dfb0ad8c81196990a57080d10e9b7"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecisionLog.ts",
+      "sha256": "131cb8794ee7198ceca96c9a3308ce30b46af3b1525aefe608691d48156ab2ab"
+    },
+    {
+      "path": "sdk/ontology/objects/RentalAsset.ts",
+      "sha256": "33a4c858c3745a17fb2dc57e52ebc5f020b12ec943afb3fb1b86295888ff0d82"
+    },
+    {
+      "path": "sdk/ontology/objects/RentalProposal.ts",
+      "sha256": "5c85f20cc024c1b6d826ab67481ba38f1cd6b49d143458111eed6ac30614aa70"
+    },
+    {
+      "path": "sdk/ontology/objects/RolloutPhase.ts",
+      "sha256": "4c90577dd6fab215696c4fa6fe275afb9e008af612fabe13a00d88a02b8021d2"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyClearanceRecord.ts",
+      "sha256": "304fb14eb779047937cd220ce486b42393437b8fee02f957afb5cd8ec2dedb09"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
