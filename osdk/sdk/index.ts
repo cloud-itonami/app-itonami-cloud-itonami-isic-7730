@@ -1,23 +1,16 @@
-export {
-  activateRolloutPhase,
-  coordinateFleetRestock,
-  flagEquipmentSafetyConcern,
-  logRentalRecord,
-  recordGovernorDecision,
-  scheduleMaintenanceInspection,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  FleetRestockOrder,
-  GovernorDecisionLog,
-  RentalAsset,
-  RentalProposal,
-  RolloutPhase,
-  SafetyClearanceRecord,
+  RepositoryAnchor,
+  Isic7730ConceptNode,
+  Isic7730CrosswalkEdge,
+  Isic7730Receipt,
+  Isic7730SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

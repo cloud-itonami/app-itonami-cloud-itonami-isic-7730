@@ -1,6 +1,3 @@
-export { activateRolloutPhase } from './actions/activateRolloutPhase.js';
-export { coordinateFleetRestock } from './actions/coordinateFleetRestock.js';
-export { flagEquipmentSafetyConcern } from './actions/flagEquipmentSafetyConcern.js';
-export { logRentalRecord } from './actions/logRentalRecord.js';
-export { recordGovernorDecision } from './actions/recordGovernorDecision.js';
-export { scheduleMaintenanceInspection } from './actions/scheduleMaintenanceInspection.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
